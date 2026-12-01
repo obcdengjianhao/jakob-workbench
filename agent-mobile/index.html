@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#0f172a"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Agent Hub"/>
+  <link rel="manifest" href="./manifest.json"/>
+  <link rel="apple-touch-icon" href="./assets/icons/hub-192.png"/>
+  <title>Agent Hub · 我的智能体</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:#f8fafc;color:#111827;min-height:100vh}
+    header{padding:36px 24px 18px;background:linear-gradient(135deg,#1e293b,#0f172a);color:#fff;padding-top:calc(env(safe-area-inset-top) + 28px);position:sticky;top:0;z-index:10}
+    h1{font-size:22px;font-weight:700}
+    .sub{font-size:13px;opacity:.7;margin-top:6px}
+    .install-hint{margin:16px 18px 0;padding:14px 16px;background:#fff;border-radius:14px;font-size:13px;color:#475569;line-height:1.7;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+    .install-hint b{color:#1e40af}
+    .install-hint code{background:#f1f5f9;padding:1px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px}
+    .install-hint details{margin-top:8px;font-size:12px;color:#64748b}
+    .install-hint summary{cursor:pointer;font-weight:600;color:#334155}
+    main{padding:16px 18px calc(env(safe-area-inset-bottom) + 32px);display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+    .card{background:#fff;border-radius:18px;padding:16px 12px;text-decoration:none;color:#111827;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .12s}
+    .card:active{transform:scale(.95)}
+    .icon{width:54px;height:54px;border-radius:15px;color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+    .meta{text-align:center;width:100%}
+    .name{font-size:14px;font-weight:600;line-height:1.25}
+    .type-badge{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;font-size:10px;background:rgba(0,0,0,.08);color:#6b7280}
+    .card-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}
+    .card-badges span{font-size:10px;padding:1px 7px;border-radius:999px;background:#f1f5f9;color:#475569}
+    .card-badges .team{background:#ede9fe;color:#6d28d9}
+    .card-badges .warning{background:#fef3c7;color:#b45309}
+    .card-badges .exp{background:#fee2e2;color:#b91c1c}
+    .empty{grid-column:1/-1;text-align:center;color:#9ca3af;padding:40px 0;font-size:14px}
+    .error{grid-column:1/-1;text-align:center;color:#dc2626;padding:20px;font-size:13px;background:#fee2e2;border-radius:12px;margin:0 18px}
+    .loader{grid-column:1/-1;text-align:center;color:#9ca3af;padding:40px 0;font-size:13px}
+    footer{text-align:center;font-size:11px;color:#cbd5e1;padding:0 18px calc(env(safe-area-inset-bottom) + 24px)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Agent Hub</h1>
+    <div class="sub">点图标直接开聊 · 零命令</div>
+  </header>
+
+  <div class="install-hint">
+    <b>把这些图标钉到桌面：</b>在浏览器里选一个图标打开 → 右上角或底部 <code>分享</code> → <code>添加到主屏幕</code>。之后点桌面图标直接进入，不用再输命令。
+    <details>
+      <summary>iPhone 具体步骤</summary>
+      Safari 打开 Hub → 底部 分享图标 (□↑) → 向上滑找到「添加到主屏幕」→ 重命名 → 完成。之后主屏和 App 库里都能看到。
+    </details>
+    <details>
+      <summary>Android 具体步骤</summary>
+      Chrome 打开 Hub → 右上角 ⋮ → 「安装应用」或「添加到主屏幕」。之后主屏和应用抽屉里都能看到。
+    </details>
+  </div>
+
+  <main id="grid">
+    <div class="loader">加载智能体列表中…</div>
+  </main>
+
+  <footer>刷新 Hub 会自动显示新加载的智能体</footer>
+
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+    const THEMES = {
+      forge: {bg:'#3b82f6', label:'🛠️'},
+      lab:   {bg:'#10b981', label:'🧪'},
+      shield:{bg:'#f59e0b', label:'🛡️'},
+      users: {bg:'#8b5cf6', label:'👥'},
+      chat:  {bg:'#ec4899', label:'💬'},
+      custom:{bg:'#64748b', label:'✦'},
+    };
+
+    function badgeClass(b) {
+      if (b === 'Team') return 'team';
+      if (b.includes('审批') || b.includes('人工')) return 'warning';
+      if (b.includes('EXPERIMENTAL') || b.includes('试验')) return 'exp';
+      return '';
+    }
+
+    async function loadRegistry() {
+      // Cache-bust so new agents show up after generate_entry.py
+      const res = await fetch('./registry.json?t=' + Date.now(), {cache: 'no-store'});
+      if (!res.ok) throw new Error('registry.json HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function render() {
+      const grid = document.getElementById('grid');
+      let data;
+      try {
+        data = await loadRegistry();
+      } catch (e) {
+        grid.innerHTML = '<div class="error">加载失败：' + e.message + '。请确认 registry.json 存在。</div>';
+        return;
+      }
+      const agents = (data.agents || []).sort((a,b) => (a.type==='team') - (b.type==='team') || a.name.localeCompare(b.name, 'zh'));
+      if (agents.length === 0) {
+        grid.innerHTML = '<div class="empty">还没有智能体。先运行 <code>generate_entry.py</code> 创建一个吧。</div>';
+        return;
+      }
+      grid.innerHTML = agents.map(a => {
+        const t = THEMES[a.icon_theme] || THEMES.custom;
+        const badges = (a.badges || []).slice(0, 3)
+          .map(b => `<span class="${badgeClass(b)}">${b}</span>`).join('');
+        const typeLabel = a.type === 'team' ? '团队' : 'Agent';
+        return `<a href="agents/${a.id}/index.html" class="card" data-bg="${t.bg}" style="--c:${t.bg}">
+          <div class="icon" style="background:${t.bg}">${t.label}</div>
+          <div class="meta">
+            <div class="name">${a.name}</div>
+            <div class="type-badge">${typeLabel}</div>
+            <div class="card-badges">${badges}</div>
+          </div>
+        </a>`;
+      }).join('');
+      // Apply per-card CSS vars for icon bg fallback
+      grid.querySelectorAll('.card').forEach(el => {
+        const bg = el.dataset.bg;
+        if (bg) el.style.setProperty('--c', bg);
+      });
+    }
+    render();
+  </script>
+</body>
+</html>

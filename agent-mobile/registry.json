@@ -1,0 +1,92 @@
+{
+  "agents": [
+    {
+      "id": "agent-forge",
+      "name": "搭建 Agent",
+      "type": "agent",
+      "icon_theme": "forge",
+      "default_prompt": "帮我搭建一个能自动理解需求、生成和优化 AI Agent 的智能体",
+      "features": [
+        "创建和优化任何 AI Agent 或 Agent 团队",
+        "自动判断何时需要单 Agent、何时需要团队",
+        "内置独立质量审查闭环，交付前自动跑检查"
+      ],
+      "templates": [
+        "帮我搭一个能查订单的客服 Agent，退款前必须让我确认",
+        "这个任务真的需要多 Agent 吗？先建立单 Agent 基线",
+        "帮我把当前项目做成可在 TRAE Cloud 使用的 Skill",
+        "审查这个 Agent 的工具调用轨迹，找出失败率高的原因并修复"
+      ],
+      "badges": [
+        "全能入口",
+        "自动路由"
+      ]
+    },
+    {
+      "id": "food-rd-lead",
+      "name": "食品研发团队",
+      "type": "team",
+      "icon_theme": "lab",
+      "default_prompt": "为一款低糖饮品生成试验方案、分析草稿和合规证据",
+      "features": [
+        "生成试验矩阵、方案和验收指标草稿",
+        "数据分析、报告写作和合规证据筛查",
+        "所有合规和生产结论必须转授权人员批准"
+      ],
+      "templates": [
+        "为一款零蔗糖酸奶做三因素试验方案草稿",
+        "帮我审查一份食品研发报告的合规证据是否充足",
+        "把缺失的感官数据如实标记，不要编造",
+        "生成一份法规筛查记录模板，要包含版本号和访问日期"
+      ],
+      "badges": [
+        "需人工审批",
+        "EXPERIMENTAL"
+      ]
+    },
+    {
+      "id": "agent-team-architect",
+      "name": "团队架构师",
+      "type": "agent",
+      "icon_theme": "users",
+      "default_prompt": "帮我设计一个多 Agent 团队，先判断是否真的需要组队",
+      "features": [
+        "判断团队规模是否合理、角色是否重复",
+        "设计最小编制、权限边界和评测方案",
+        "合规从首个受监管主张介入"
+      ],
+      "templates": [
+        "我列了 6 个角色帮我去重，先跑组队门禁",
+        "审查这个多 Agent 团队的协调开销和角色冗余",
+        "帮我把现有团队从 5 个角色精简到最小可用编制",
+        "这个业务是不是应该用单 Agent 或固定工作流"
+      ],
+      "badges": [
+        "团队专用",
+        "审计"
+      ]
+    },
+    {
+      "id": "agent-quality-reviewer",
+      "name": "质量审查员",
+      "type": "agent",
+      "icon_theme": "shield",
+      "default_prompt": "独立审查刚生成的 Agent/团队，不要编造问题",
+      "features": [
+        "只读审查：结构、逻辑、安全和证据",
+        "区分 Blocker / Major / Minor 严重级别",
+        "默认最多三轮，不强行制造共识"
+      ],
+      "templates": [
+        "独立审查刚生成的 Agent，检查结构、安全和评测证据",
+        "复审上一轮问题，只关闭有文件证据的修复",
+        "检查这个 .skill 安装包是否与源码一致",
+        "审查多 Agent 团队的角色冗余和协调开销"
+      ],
+      "badges": [
+        "只读审查",
+        "独立验收"
+      ]
+    }
+  ]
+}

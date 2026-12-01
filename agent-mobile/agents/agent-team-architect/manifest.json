@@ -1,0 +1,50 @@
+{
+  "name": "团队架构师",
+  "short_name": "团队架构师",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "productivity"
+  ],
+  "description": "Mobile launcher for 团队架构师",
+  "shortcuts": [
+    {
+      "name": "我列了 6 个角色帮我去…",
+      "short_name": "我列了 6 个角色帮我去",
+      "url": "./index.html?tpl=0"
+    },
+    {
+      "name": "审查这个多 Agent …",
+      "short_name": "审查这个多 Agent ",
+      "url": "./index.html?tpl=1"
+    },
+    {
+      "name": "帮我把现有团队从 5 个…",
+      "short_name": "帮我把现有团队从 5 个",
+      "url": "./index.html?tpl=2"
+    },
+    {
+      "name": "这个业务是不是应该用单 …",
+      "short_name": "这个业务是不是应该用单 ",
+      "url": "./index.html?tpl=3"
+    }
+  ]
+}

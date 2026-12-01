@@ -1,0 +1,50 @@
+{
+  "name": "搭建 Agent",
+  "short_name": "搭建 Agent",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "productivity"
+  ],
+  "description": "Mobile launcher for 搭建 Agent",
+  "shortcuts": [
+    {
+      "name": "帮我搭一个能查订单的客服…",
+      "short_name": "帮我搭一个能查订单的客服",
+      "url": "./index.html?tpl=0"
+    },
+    {
+      "name": "这个任务真的需要多 Ag…",
+      "short_name": "这个任务真的需要多 Ag",
+      "url": "./index.html?tpl=1"
+    },
+    {
+      "name": "帮我把当前项目做成可在 …",
+      "short_name": "帮我把当前项目做成可在 ",
+      "url": "./index.html?tpl=2"
+    },
+    {
+      "name": "审查这个 Agent 的…",
+      "short_name": "审查这个 Agent 的",
+      "url": "./index.html?tpl=3"
+    }
+  ]
+}
