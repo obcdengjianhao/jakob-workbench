@@ -1,0 +1,51 @@
+{
+  "name": "食品研发团队",
+  "short_name": "食品研发团队",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "business"
+  ],
+  "description": "Mobile launcher for 食品研发团队",
+  "shortcuts": [
+    {
+      "name": "为一款零蔗糖酸奶做三因素…",
+      "short_name": "为一款零蔗糖酸奶做三因素",
+      "url": "./index.html?tpl=0"
+    },
+    {
+      "name": "帮我审查一份食品研发报告…",
+      "short_name": "帮我审查一份食品研发报告",
+      "url": "./index.html?tpl=1"
+    },
+    {
+      "name": "把缺失的感官数据如实标记…",
+      "short_name": "把缺失的感官数据如实标记",
+      "url": "./index.html?tpl=2"
+    },
+    {
+      "name": "生成一份法规筛查记录模板…",
+      "short_name": "生成一份法规筛查记录模板",
+      "url": "./index.html?tpl=3"
+    }
+  ]
+}

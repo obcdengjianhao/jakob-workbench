@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#8b5cf6"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="团队架构师"/>
+  <link rel="manifest" href="./manifest.json"/>
+  <link rel="apple-touch-icon" href="./icon-192.png"/>
+  <title>团队架构师</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:#f8fafc;color:#111827}
+    .card{max-width:720px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 32px)}
+    header{display:flex;align-items:center;gap:12px;padding:8px 4px 10px}
+    .icon{width:50px;height:50px;border-radius:14px;background:#8b5cf6;color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+    .title{font-size:20px;font-weight:700}
+    .sub{font-size:12px;color:#6b7280;margin-top:2px}
+    .type-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:10px;background:rgba(0,0,0,.08);color:#4b5563;vertical-align:middle}
+    .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+    .badges span{font-size:10px;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569}
+    .badges .team{background:#ede9fe;color:#6d28d9}
+    .badges .warn{background:#fef3c7;color:#b45309}
+    .badges .exp{background:#fee2e2;color:#b91c1c}
+    .mode-tip{margin:0 2px 8px;padding:8px 12px;border-radius:10px;font-size:12px;background:#eef6ff;color:#1d4ed8;display:flex;justify-content:space-between;gap:8px;align-items:center}
+    .mode-tip.ok{background:#ecfdf5;color:#047857}
+    .mode-tip button{border:none;background:transparent;color:inherit;font-size:12px;font-weight:600;cursor:pointer;flex:0 0 auto}
+    .section-title{font-size:12px;color:#6b7280;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+    .templates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+    .template-btn{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;color:#374151;line-height:1.4;cursor:pointer;transition:border-color .12s,background .12s}
+    .template-btn:active{background:#f1f5f9;border-color:#8b5cf6}
+    .prompt-card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-top:12px}
+    textarea{width:100%;min-height:100px;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-size:15px;font-family:inherit;resize:vertical;background:#f9fafb}
+    textarea:focus{outline:none;border-color:#8b5cf6;background:#fff}
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .btn-primary{flex:1;padding:13px;border:none;border-radius:10px;font-size:15px;font-weight:600;background:#8b5cf6;color:#fff;cursor:pointer}
+    .btn-primary:active{opacity:.85}
+    .btn-secondary{padding:13px 16px;border:none;border-radius:10px;font-size:13px;background:#f1f5f9;color:#334155;cursor:pointer}
+    .history{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-top:10px}
+    .history-item{padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px;color:#374151;cursor:pointer;line-height:1.4}
+    .history-item:last-child{border-bottom:none}
+    .history-item .h-time{font-size:10px;color:#9ca3af;margin-top:2px}
+    .features{background:#fff;border-radius:16px;padding:14px;margin-top:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+    .features ul{list-style:none}
+    .features li{font-size:13px;padding:5px 0 5px 16px;position:relative;color:#374151}
+    .features li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:#8b5cf6}
+    .footer-actions{display:flex;gap:8px;margin-top:14px}
+    .footer-actions button{flex:1;padding:10px;border:none;border-radius:10px;font-size:13px;background:#fff;color:#475569;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer}
+    .footer-actions button:active{background:#f1f5f9}
+    .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 80px);transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:999;max-width:86vw;text-align:center}
+    .share-sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:998;display:none;align-items:flex-end;justify-content:center}
+    .share-sheet.open{display:flex}
+    .sheet{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);text-align:center}
+    .sheet h3{font-size:16px;font-weight:700;margin-bottom:4px}
+    .sheet p{font-size:12px;color:#6b7280;margin-bottom:12px}
+    .sheet canvas{background:#fff;border:1px solid #e5e7eb;border-radius:12px;margin:10px auto;display:block;width:180px;height:180px}
+    .sheet .sheet-url{background:#f1f5f9;padding:8px 12px;border-radius:8px;font-family:ui-monospace,monospace;font-size:11px;color:#1f2937;word-break:break-all;margin-bottom:10px}
+    .sheet-btns{display:flex;gap:8px;margin-top:10px}
+    .sheet-btns button{flex:1;padding:11px;border:none;border-radius:10px;font-size:13px;font-weight:600;background:#8b5cf6;color:#fff;cursor:pointer}
+    .sheet-btns .cancel{background:#f1f5f9;color:#475569}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="icon">👥</div>
+      <div style="flex:1">
+        <div class="title"><span id="a-name">团队架构师</span><span class="type-badge" id="a-type">Agent</span></div>
+        <div class="badges" id="a-badges"></div>
+        <div class="sub">点图标直接开聊，零命令</div>
+      </div>
+    </header>
+
+    <div class="mode-tip" id="mode-tip" hidden></div>
+
+    <div class="section-title">快速模板 · 点一下直接预填</div>
+    <div class="templates" id="templates"></div>
+
+    <div class="prompt-card">
+      <textarea id="task" placeholder="直接说需求，例如：帮我生成一份竞品分析">帮我设计一个多 Agent 团队，先判断是否真的需要组队</textarea>
+      <div class="actions">
+        <button class="btn-primary" onclick="sendTask()">复制并去 TRAE 发送</button>
+        <button class="btn-secondary" onclick="copyPrompt()">复制</button>
+      </div>
+    </div>
+
+    <div id="history-wrap" style="display:none">
+      <div class="section-title">最近使用</div>
+      <div class="history" id="history-list"></div>
+    </div>
+
+    <div>
+      <div class="section-title">这个 Agent 能做什么</div>
+      <div class="features"><ul id="features-list">        <li>判断团队规模是否合理、角色是否重复</li>
+        <li>设计最小编制、权限边界和评测方案</li>
+        <li>合规从首个受监管主张介入</li></ul></div>
+    </div>
+
+    <div class="footer-actions">
+      <button onclick="showShare()">分享入口</button>
+      <button id="clear-btn" onclick="requestClear()">清除历史</button>
+      <button onclick="location.href='../../index.html'">回到 Hub</button>
+    </div>
+  </div>
+
+  <div class="share-sheet" id="share-sheet" onclick="if(event.target===this)hideShare()">
+    <div class="sheet">
+      <h3>分享「团队架构师」</h3>
+      <p>让对方也添加这个桌面图标</p>
+      <div class="sheet-url" id="sheet-url">加载中…</div>
+      <canvas id="qr" width="180" height="180"></canvas>
+      <div class="sheet-btns">
+        <button class="cancel" onclick="hideShare()">关闭</button>
+        <button onclick="copySheetUrl()">复制链接</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const AGENT_ID = "agent-team-architect";
+  const HISTORY_KEY = "agent-history-" + AGENT_ID;
+  let agentData = null;
+
+  async function loadAgentConfig() {
+    try {
+      const res = await fetch("../../registry.json?t=" + Date.now(), {cache: "no-store"});
+      if (!res.ok) return null;
+      const reg = await res.json();
+      return (reg.agents || []).find(a => a.id === AGENT_ID) || null;
+    } catch (e) { return null; }
+  }
+
+  function badgeClass(b) {
+    if (b === "Team" || b.includes("团队")) return "team";
+    if (b.includes("审批") || b.includes("人工")) return "warn";
+    if (b.includes("EXPERIMENTAL") || b.includes("试验")) return "exp";
+    return "";
+  }
+
+  function setPrompt(text) {
+    const ta = document.getElementById("task");
+    ta.value = text;
+    ta.focus();
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  function renderTemplates(templates) {
+    const el = document.getElementById("templates");
+    el.innerHTML = "";
+    if (!templates || !templates.length) {
+      el.innerHTML = '<div style="grid-column:1/-1;font-size:12px;color:#9ca3af">暂无模板，直接在下方输入需求即可</div>';
+      return;
+    }
+    templates.forEach(t => {
+      const b = document.createElement("button");
+      b.className = "template-btn";
+      b.textContent = t;
+      b.addEventListener("click", () => setPrompt(t));
+      el.appendChild(b);
+    });
+  }
+
+  function renderBadges(badges) {
+    const el = document.getElementById("a-badges");
+    el.innerHTML = "";
+    (badges || []).forEach(b => {
+      const s = document.createElement("span");
+      s.className = badgeClass(b);
+      s.textContent = b;
+      el.appendChild(s);
+    });
+  }
+
+  function renderFeatures(features) {
+    const el = document.getElementById("features-list");
+    el.innerHTML = "";
+    (features || []).forEach(f => {
+      const li = document.createElement("li");
+      li.textContent = f;
+      el.appendChild(li);
+    });
+  }
+
+  function render() {
+    if (!agentData) return;
+    renderTemplates(agentData.templates);
+    renderBadges(agentData.badges);
+    renderFeatures(agentData.features);
+    const ta = document.getElementById("task");
+    if (!ta.value.trim()) ta.value = agentData.default_prompt || "";
+  }
+
+  async function copyPrompt() {
+    const ta = document.getElementById("task");
+    const text = ta.value;
+    if (!text.trim()) { toast("还没写需求"); return false; }
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("已复制");
+      return true;
+    } catch (e) {
+      ta.select();
+      try { document.execCommand("copy"); toast("已复制"); return true; }
+      catch (_) { toast("复制失败，请长按手动复制"); return false; }
+    }
+  }
+
+  async function sendTask() {
+    const text = document.getElementById("task").value.trim();
+    if (!text) { toast("还没写需求"); return; }
+    pushHistory(text);
+    await copyPrompt();
+    toast("已复制，切换到 TRAE 粘贴发送");
+  }
+
+  function pushHistory(text) {
+    try {
+      let arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      if (arr[0] && arr[0].text === text) return;
+      arr.unshift({text: text, time: Date.now()});
+      arr = arr.slice(0, 8);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));
+      renderHistory();
+    } catch (e) {}
+  }
+
+  function renderHistory() {
+    let arr = [];
+    try { arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) {}
+    const wrap = document.getElementById("history-wrap");
+    const list = document.getElementById("history-list");
+    if (!arr.length) { wrap.style.display = "none"; return; }
+    wrap.style.display = "block";
+    list.innerHTML = "";
+    arr.forEach(h => {
+      const d = document.createElement("div");
+      d.className = "history-item";
+      const t = document.createElement("div");
+      t.textContent = h.text;
+      const time = document.createElement("div");
+      time.className = "h-time";
+      time.textContent = new Date(h.time).toLocaleString();
+      d.appendChild(t);
+      d.appendChild(time);
+      d.addEventListener("click", () => setPrompt(h.text));
+      list.appendChild(d);
+    });
+  }
+
+  let clearArmed = false;
+  let clearTimer = null;
+  function requestClear() {
+    const btn = document.getElementById("clear-btn");
+    if (!clearArmed) {
+      clearArmed = true;
+      btn.textContent = "再点一次确认";
+      clearTimer = setTimeout(() => {
+        clearArmed = false;
+        btn.textContent = "清除历史";
+      }, 3000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    btn.textContent = "清除历史";
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+    toast("历史已清除");
+  }
+
+  function showShare() {
+    document.getElementById("share-sheet").classList.add("open");
+    const url = location.href;
+    document.getElementById("sheet-url").textContent = url;
+    drawQR(url);
+  }
+  function hideShare() { document.getElementById("share-sheet").classList.remove("open"); }
+  async function copySheetUrl() {
+    try { await navigator.clipboard.writeText(location.href); toast("链接已复制"); }
+    catch (e) { toast("复制失败，请长按链接复制"); }
+  }
+
+  function drawQR(text) {
+    const canvas = document.getElementById("qr");
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, 180, 180);
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => { ctx.clearRect(0, 0, 180, 180); ctx.drawImage(img, 0, 0, 180, 180); };
+    img.onerror = () => {
+      ctx.fillStyle = "#1f2937";
+      ctx.font = "bold 11px ui-monospace,monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("二维码加载失败", 90, 86);
+      ctx.fillText("请直接复制上方链接", 90, 106);
+    };
+    img.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(text);
+  }
+
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.opacity = 1;
+    setTimeout(() => { t.style.opacity = 0; }, 1600);
+  }
+
+  function initModeTip() {
+    const tip = document.getElementById("mode-tip");
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if (standalone) {
+      tip.hidden = false;
+      tip.classList.add("ok");
+      tip.textContent = "已从桌面图标进入";
+      return;
+    }
+    if (localStorage.getItem("install-tip-dismissed")) return;
+    tip.hidden = false;
+    const span = document.createElement("span");
+    span.textContent = "浏览器菜单 → 添加到主屏幕，下次点图标直达";
+    const btn = document.createElement("button");
+    btn.textContent = "收起";
+    btn.addEventListener("click", () => {
+      localStorage.setItem("install-tip-dismissed", "1");
+      tip.hidden = true;
+    });
+    tip.appendChild(span);
+    tip.appendChild(btn);
+  }
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../../sw.js").catch(() => {});
+
+  initModeTip();
+  renderHistory();
+
+  const tplParam = new URLSearchParams(location.search).get("tpl");
+  loadAgentConfig().then(d => {
+    agentData = d || {name: "团队架构师", default_prompt: "帮我设计一个多 Agent 团队，先判断是否真的需要组队", features: []};
+    render();
+    if (tplParam !== null) {
+      const i = parseInt(tplParam, 10);
+      const list = (agentData.templates || []);
+      if (!isNaN(i) && list[i]) setPrompt(list[i]);
+    }
+  });
+</script>
+</body>
+</html>
