@@ -2,7 +2,7 @@
   "name": "团队架构师",
   "short_name": "团队架构师",
   "start_url": "./index.html",
-  "scope": "./",
+  "scope": "../../",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",

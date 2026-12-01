@@ -12,55 +12,79 @@
   <style>
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     html,body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:#f8fafc;color:#111827;min-height:100vh}
-    header{padding:36px 24px 18px;background:linear-gradient(135deg,#1e293b,#0f172a);color:#fff;padding-top:calc(env(safe-area-inset-top) + 28px);position:sticky;top:0;z-index:10}
-    h1{font-size:22px;font-weight:700}
-    .sub{font-size:13px;opacity:.7;margin-top:6px}
-    .install-hint{margin:16px 18px 0;padding:14px 16px;background:#fff;border-radius:14px;font-size:13px;color:#475569;line-height:1.7;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-    .install-hint b{color:#1e40af}
-    .install-hint code{background:#f1f5f9;padding:1px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px}
-    .install-hint details{margin-top:8px;font-size:12px;color:#64748b}
-    .install-hint summary{cursor:pointer;font-weight:600;color:#334155}
-    main{padding:16px 18px calc(env(safe-area-inset-bottom) + 32px);display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+    header{padding:28px 20px 16px;background:linear-gradient(135deg,#1e293b,#0f172a);color:#fff;padding-top:calc(env(safe-area-inset-top) + 24px)}
+    h1{font-size:23px;font-weight:700}
+    .sub{font-size:14px;opacity:.82;margin-top:6px;line-height:1.45}
+    .install-panel{margin:12px 16px 0;padding:12px 14px;background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);font-size:13px;color:#475569}
+    .install-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .install-title{color:#1e293b;font-weight:650;line-height:1.4}
+    .install-sub{font-size:11px;color:#94a3b8;margin-top:3px}
+    #install-btn{flex:0 0 auto;border:none;border-radius:10px;background:#2563eb;color:#fff;padding:10px 13px;font-size:12px;font-weight:600;min-height:42px;cursor:pointer}
+    details{margin-top:8px;border-top:1px solid #f1f5f9;padding-top:8px}
+    summary{cursor:pointer;color:#2563eb;font-size:12px;font-weight:600;min-height:28px}
+    .steps-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+    .steps-grid b{font-size:12px;color:#334155}
+    .steps-grid ol{margin:6px 0 0 18px;font-size:12px;line-height:1.75;color:#64748b}
+    main{padding:14px 16px calc(env(safe-area-inset-bottom) + 28px);display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
     .card{background:#fff;border-radius:18px;padding:16px 12px;text-decoration:none;color:#111827;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .12s}
-    .card:active{transform:scale(.95)}
+    .card:active{transform:scale(.96)}
     .icon{width:54px;height:54px;border-radius:15px;color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.14)}
     .meta{text-align:center;width:100%}
-    .name{font-size:14px;font-weight:600;line-height:1.25}
+    .name{font-size:14px;font-weight:600;line-height:1.3}
     .type-badge{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;font-size:10px;background:rgba(0,0,0,.08);color:#6b7280}
-    .card-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}
-    .card-badges span{font-size:10px;padding:1px 7px;border-radius:999px;background:#f1f5f9;color:#475569}
-    .card-badges .team{background:#ede9fe;color:#6d28d9}
-    .card-badges .warning{background:#fef3c7;color:#b45309}
+    .card-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:5px}
+    .card-badges span{font-size:10px;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#475569;line-height:1.25}
+    .card-badges .warning{background:#fef3c7;color:#92400e}
     .card-badges .exp{background:#fee2e2;color:#b91c1c}
-    .empty{grid-column:1/-1;text-align:center;color:#9ca3af;padding:40px 0;font-size:14px}
-    .error{grid-column:1/-1;text-align:center;color:#dc2626;padding:20px;font-size:13px;background:#fee2e2;border-radius:12px;margin:0 18px}
-    .loader{grid-column:1/-1;text-align:center;color:#9ca3af;padding:40px 0;font-size:13px}
-    footer{text-align:center;font-size:11px;color:#cbd5e1;padding:0 18px calc(env(safe-area-inset-bottom) + 24px)}
+    .empty,.loader{grid-column:1/-1;text-align:center;color:#9ca3af;padding:40px 0;font-size:14px}
+    .error{grid-column:1/-1;text-align:center;color:#b91c1c;padding:18px;font-size:13px;background:#fee2e2;border-radius:12px}
+    .error button{display:block;margin:10px auto 0;border:none;border-radius:9px;background:#fff;color:#b91c1c;padding:9px 18px;font-weight:600;cursor:pointer}
+    footer{text-align:center;font-size:11px;color:#94a3b8;padding:0 18px calc(env(safe-area-inset-bottom) + 22px)}
+    @media(min-width:560px){.steps-grid{grid-template-columns:1fr 1fr}}
   </style>
 </head>
 <body>
   <header>
     <h1>Agent Hub</h1>
-    <div class="sub">点图标直接开聊 · 零命令</div>
+    <div class="sub" id="hub-sub">常用 AI 助手，选模板就能发需求</div>
   </header>
 
-  <div class="install-hint">
-    <b>把这些图标钉到桌面：</b>在浏览器里选一个图标打开 → 右上角或底部 <code>分享</code> → <code>添加到主屏幕</code>。之后点桌面图标直接进入，不用再输命令。
+  <section class="install-panel">
+    <div class="install-row">
+      <div>
+        <div class="install-title">装到手机桌面，下次一点即用</div>
+        <div class="install-sub">想装哪个 Agent，就先打开哪个页面</div>
+      </div>
+      <button id="install-btn" hidden>安装 Hub</button>
+    </div>
     <details>
-      <summary>iPhone 具体步骤</summary>
-      Safari 打开 Hub → 底部 分享图标 (□↑) → 向上滑找到「添加到主屏幕」→ 重命名 → 完成。之后主屏和 App 库里都能看到。
+      <summary>第一次用？查看 iPhone / Android 安装步骤</summary>
+      <div class="steps-grid">
+        <div>
+          <b>iPhone（请用 Safari）</b>
+          <ol>
+            <li>先打开想用的 Agent 页面</li>
+            <li>点 Safari 底部的「分享」（方框里有向上箭头）</li>
+            <li>点「添加到主屏幕」，再点「添加」</li>
+          </ol>
+        </div>
+        <div>
+          <b>Android（推荐 Chrome）</b>
+          <ol>
+            <li>先打开想用的 Agent 页面</li>
+            <li>点浏览器右上角的「⋮」菜单</li>
+            <li>点「安装应用」或「添加到主屏幕」</li>
+          </ol>
+        </div>
+      </div>
     </details>
-    <details>
-      <summary>Android 具体步骤</summary>
-      Chrome 打开 Hub → 右上角 ⋮ → 「安装应用」或「添加到主屏幕」。之后主屏和应用抽屉里都能看到。
-    </details>
-  </div>
+  </section>
 
   <main id="grid">
-    <div class="loader">加载智能体列表中…</div>
+    <div class="loader">正在加载你的 AI 助手…</div>
   </main>
 
-  <footer>刷新 Hub 会自动显示新加载的智能体</footer>
+  <footer>列表会自动更新 · 使用记录只保存在本机</footer>
 
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
@@ -75,39 +99,54 @@
     };
 
     function badgeClass(b) {
-      if (b === 'Team') return 'team';
-      if (b.includes('审批') || b.includes('人工')) return 'warning';
-      if (b.includes('EXPERIMENTAL') || b.includes('试验')) return 'exp';
+      if (b.includes('审批') || b.includes('人工') || b.includes('确认')) return 'warning';
+      if (b.includes('EXPERIMENTAL') || b.includes('试验') || b.includes('内测')) return 'exp';
       return '';
     }
 
     async function loadRegistry() {
-      // Cache-bust so new agents show up after generate_entry.py
-      const res = await fetch('./registry.json?t=' + Date.now(), {cache: 'no-store'});
+      const res = await fetch('./registry.json', {cache: 'no-cache'});
       if (!res.ok) throw new Error('registry.json HTTP ' + res.status);
       return await res.json();
     }
 
+    function showLoadError() {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'error';
+      const msg = document.createElement('div');
+      msg.textContent = '助手列表暂时没加载出来，请检查网络后重试。';
+      const retry = document.createElement('button');
+      retry.textContent = '重新加载';
+      retry.addEventListener('click', render);
+      box.appendChild(msg);
+      box.appendChild(retry);
+      grid.appendChild(box);
+    }
+
     async function render() {
       const grid = document.getElementById('grid');
+      grid.innerHTML = '<div class="loader">正在加载你的 AI 助手…</div>';
       let data;
       try {
         data = await loadRegistry();
       } catch (e) {
-        grid.innerHTML = '<div class="error">加载失败：' + e.message + '。请确认 registry.json 存在。</div>';
+        showLoadError();
         return;
       }
       const agents = (data.agents || []).sort((a,b) => (a.type==='team') - (b.type==='team') || a.name.localeCompare(b.name, 'zh'));
+      document.getElementById('hub-sub').textContent = agents.length + ' 个常用 AI 助手，选模板就能发需求';
       if (agents.length === 0) {
-        grid.innerHTML = '<div class="empty">还没有智能体。先运行 <code>generate_entry.py</code> 创建一个吧。</div>';
+        grid.innerHTML = '<div class="empty">还没有可用的 AI 助手。</div>';
         return;
       }
       grid.innerHTML = agents.map(a => {
         const t = THEMES[a.icon_theme] || THEMES.custom;
-        const badges = (a.badges || []).slice(0, 3)
+        const badges = (a.badges || []).slice(0, 2)
           .map(b => `<span class="${badgeClass(b)}">${b}</span>`).join('');
         const typeLabel = a.type === 'team' ? '团队' : 'Agent';
-        return `<a href="agents/${a.id}/index.html" class="card" data-bg="${t.bg}" style="--c:${t.bg}">
+        return `<a href="agents/${a.id}/index.html" class="card">
           <div class="icon" style="background:${t.bg}">${t.label}</div>
           <div class="meta">
             <div class="name">${a.name}</div>
@@ -116,12 +155,28 @@
           </div>
         </a>`;
       }).join('');
-      // Apply per-card CSS vars for icon bg fallback
-      grid.querySelectorAll('.card').forEach(el => {
-        const bg = el.dataset.bg;
-        if (bg) el.style.setProperty('--c', bg);
-      });
     }
+
+    let deferredInstall = null;
+    const installBtn = document.getElementById('install-btn');
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstall = e;
+      installBtn.hidden = false;
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      await deferredInstall.userChoice;
+      deferredInstall = null;
+      installBtn.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstall = null;
+      installBtn.hidden = true;
+      document.querySelector('.install-sub').textContent = 'Hub 已安装；单个 Agent 也可分别安装';
+    });
+
     render();
   </script>
 </body>
